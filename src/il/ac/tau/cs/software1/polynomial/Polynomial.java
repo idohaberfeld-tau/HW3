@@ -25,10 +25,14 @@ public class Polynomial {
 	 */
 	
 	public Polynomial(double[] coefficients) {
-		degree = getDegree(coefficients);
-		this.coefficients = new double[degree + 1];
-		for (int i = 0; i < degree + 1; i++) {
-			this.coefficients[i] = coefficients[i];
+		initFromArray(coefficients);
+	}
+	
+	private void initFromArray(double[] arr) {
+		degree = getDegree(arr);
+		coefficients = new double[degree + 1];
+		for (int i = 0; i <= degree; i++) {
+			coefficients[i] = arr[i];
 		}
 	}
 	private int getDegree(double[] coefficients){
@@ -69,8 +73,14 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		double [] newCoefficients = new double[Math.max(n + 1, degree + 1)];
+		for (int i = 0; i < coefficients.length; i++) {
+			newCoefficients[i] = coefficients[i];
+		}
+		newCoefficients[n] = c;
+		initFromArray(newCoefficients);
 	}
+
 
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
