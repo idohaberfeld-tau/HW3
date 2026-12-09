@@ -5,13 +5,15 @@ package il.ac.tau.cs.software1.polynomial;
  */
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	private double[] coefficients;
+	private int degree;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		coefficients = new double[1];
+		degree = 0;
 	}
 
 	/*
@@ -21,17 +23,30 @@ public class Polynomial {
 	 * @pre: coefficients != null && coefficients.length >= 1
 	 * @post: later changes to the given array do not change this polynomial
 	 */
+	
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		degree = getDegree(coefficients);
+		this.coefficients = new double[degree + 1];
+		for (int i = 0; i < degree + 1; i++) {
+			this.coefficients[i] = coefficients[i];
+		}
 	}
-
+	private int getDegree(double[] coefficients){
+		int i = coefficients.length - 1;
+		while(i > 0){
+			if (coefficients[i]!=0){
+				return i;
+			}
+			i--;
+		}
+		return 0;
+	}
 	/*
 	 * Returns the degree of this polynomial: the largest exponent whose coefficient is not 0.
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		return degree;
 	}
 
 	/*
@@ -41,8 +56,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		if(n > degree){
+			return 0;
+		}
+		return coefficients[n];
 	}
 
 	/*
