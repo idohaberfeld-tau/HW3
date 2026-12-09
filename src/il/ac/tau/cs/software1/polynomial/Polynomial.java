@@ -127,8 +127,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (degree == 0) {
+			return new Polynomial();
+		}
+		double[] newCoefficients = new double[degree];
+		for (int i = 1; i < degree + 1; i++) {
+			newCoefficients[i - 1] = coefficients[i] * i;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
