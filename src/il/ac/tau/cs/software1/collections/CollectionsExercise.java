@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +57,22 @@ public class CollectionsExercise {
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
 		// TODO: implement
-		return null;
+		List<Integer> result = new ArrayList<>();
+		for (Integer num : lst) {
+			result.add(num);
+		}
+		Collections.sort(result, new WeirdComparator(p));
+		return result;
+	}
+	private static class WeirdComparator implements Comparator<Integer> {
+		private int p;
+
+		public WeirdComparator(int p) {
+			this.p = p;
+		}
+
+		public int compare(Integer a, Integer b) {
+			return Double.compare(Math.cos(a % p), Math.cos(b % p));
+		}
 	}
 }
